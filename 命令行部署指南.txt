@@ -1,0 +1,109 @@
+GitHub Pages 命令行部署指南
+===============================
+
+我已为您完成所有技术准备工作，现在您只需要执行以下命令行操作即可完成部署。
+
+步骤 1：打开命令提示符或PowerShell
+--------------------------------
+1. 按 Win+R，输入 "cmd" 或 "powershell"
+2. 进入项目目录：
+   cd F:\AI\nobi-design-website
+
+步骤 2：执行以下命令序列
+-----------------------
+请按顺序执行以下命令：
+
+1. 配置Git用户信息（如果未配置）：
+   git config --global user.email "您的邮箱@example.com"
+   git config --global user.name "您的姓名"
+
+2. 初始化Git仓库并提交代码：
+   git init
+   git add .
+   git commit -m "初始提交: 诺比创意设计有限公司企业官网"
+
+3. 创建GitHub仓库（需要您在浏览器中操作）：
+   a. 访问 https://github.com
+   b. 登录您的账号（用户名：weidiaomin）
+   c. 点击右上角"+" → "New repository"
+   d. 填写：
+      - Repository name: nobi-design-website
+      - Description: 诺比创意(天津)设计有限公司企业官网
+      - Public (公开)
+      - 不要初始化README文件
+   e. 点击"Create repository"
+
+4. 配置远程仓库并推送代码：
+   git remote add origin https://github.com/weidiaomin/nobi-design-website.git
+   git branch -M main
+   git push -u origin main
+
+   *如果提示分支名称为master而不是main，使用：
+   git push -u origin master
+
+5. 执行部署到GitHub Pages：
+   npm run deploy
+
+步骤 3：在GitHub中启用Pages
+--------------------------
+1. 访问您的仓库：https://github.com/weidiaomin/nobi-design-website
+2. 点击"Settings" → "Pages"
+3. 配置：
+   - Source: Deploy from a branch
+   - Branch: gh-pages
+   - Folder: /(root)
+   - 点击"Save"
+
+步骤 4：访问您的网站
+-------------------
+等待5-10分钟，然后访问：
+https://weidiaomin.github.io/nobi-design-website/
+
+快速部署脚本（一键执行）
+-----------------------
+我已创建了快速部署脚本：
+
+1. simple-deploy.bat - Windows批处理脚本
+2. deploy.ps1 - PowerShell脚本（需要修复编码问题）
+
+您可以直接运行 simple-deploy.bat，它会引导您完成部署。
+
+已完成的技术准备
+---------------
+✅ package.json已配置：homepage字段已设置为 https://weidiaomin.github.io/nobi-design-website/
+✅ 构建配置已完成：vite.config.js已设置base路径
+✅ 路由已适配：使用HashRouter兼容GitHub Pages
+✅ 依赖已安装：gh-pages部署工具已安装
+✅ 构建已验证：npm run build成功执行
+
+验证命令
+--------
+您可以运行以下命令验证配置：
+
+1. 检查构建：npm run build
+2. 预览构建结果：npm run preview
+3. 检查Git配置：git remote -v
+4. 检查homepage配置：type package.json | findstr homepage
+
+常见问题解决
+-----------
+1. 如果git push失败：检查GitHub账号是否已登录
+2. 如果npm run deploy失败：确保已执行git remote add origin命令
+3. 如果页面空白：等待5-10分钟让GitHub Pages生效
+4. 如果样式不加载：检查浏览器控制台错误信息
+
+部署时间预估
+-----------
+- 创建GitHub仓库：3分钟
+- 执行命令行：2分钟
+- GitHub处理：5-10分钟
+- 总计：10-15分钟
+
+技术支持
+-------
+如需帮助，请参考以下文件：
+1. GitHub-Pages部署指南.md - 详细部署步骤
+2. GitHub-Pages快速部署指南.md - 快速参考
+3. 部署前配置说明.md - 配置说明
+
+现在您只需要执行上述命令行操作即可完成部署！
